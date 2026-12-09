@@ -1,6 +1,7 @@
 class Solution {
     public int numSubarrayProductLessThanK(int[] nums, int k) {
         if(k<=1) return 0;
+        //the while stops only when prod < k. The product of positive numbers is never below 1, so when k <= 1, the condition prod >= k can never become false. Nothing else stops the loop, so i runs off the array.
         int i=0;
         int j=0;
         long prod=1;
