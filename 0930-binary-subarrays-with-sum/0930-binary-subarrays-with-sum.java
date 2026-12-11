@@ -1,27 +1,18 @@
 class Solution {
     public int numSubarraysWithSum(int[] nums, int goal) {
-        // 1 1 2 2 3 
-       
-        return f(nums , goal) - f(nums , goal-1);
-    }
-    int f(int[] nums, int goal){
-        int i=0;
-        int j=0;
-        int sum=0;
-        int count=0;
-         if(goal<0) return 0;
-        while(j<nums.length){
-            sum+=nums[j];
-            while(sum>goal){
-                sum-=nums[i];
-                i++;
-            }
+        HashMap<Integer , Integer> map = new HashMap<>();
+        int totalcount=0;
+        int currsum=0;
+        map.put(0,1);
+        for(int i=0;i<nums.length;i++){
+             currsum+=nums[i];
            
-                count+=j-i+1;
-            
-            j++;
+            if(map.containsKey(currsum-goal)){
+                totalcount+=(map.get(currsum-goal));
+            }
+            map.put(currsum , map.getOrDefault(currsum , 0)+1);
         }
-        return count;
+        return totalcount;
     }
 }
 
