@@ -10,33 +10,34 @@
  */
 class Solution {
     public ListNode rotateRight(ListNode head, int k) {
-        if(head==null) return null;
-        // step1 count number of nodes in linekdlist
+        if(head==null || head.next==null) return head;
+        
         ListNode temp= head;
         int count=0;
         while(temp!=null){
             count++;
             temp=temp.next;
         }
-        // step2 traverse to (count-k )th root and after reaching that root make a new variable to travrse that remaining part adn after reaching last node connect to head
-        temp= head;
-         k = k%count;
-         if(k==0) return head;
-        int steps= count-k;
-        while(steps>1){
-             steps--;
+        // count==length of ll
+        k=k%count;
+        if(k==0) return head;
+        temp=head;
+        int count2=count-k-1;
+        while(count2>0){
+            count2--;
             temp=temp.next;
-        
         }
-        
-        ListNode newhead= temp.next;
-        ListNode newtemp=newhead;
+        ListNode temp2=temp.next;
+        // temp2= 4->5
+        ListNode temp3= temp2;
+        ListNode prev= null;
+        while(temp3!=null){
+            prev=temp3;
+            temp3=temp3.next;
+        }
+        prev.next=head;
         temp.next=null;
-        while(newtemp.next!=null){
-            newtemp=newtemp.next;
-        }
-        newtemp.next=head;
-        return newhead;
+        return  temp2;
     }
 }
 
