@@ -4,7 +4,7 @@ class Solution {
         for(int i=0;i<s.length();i++){
             sb.append(s.charAt(i));
             if(!isChar(s.charAt(i))){
-               int x= s.charAt(i)-'0' + s.charAt(i-1)-'0';
+               int x= s.charAt(i)-'0' + s.charAt(i-1)-'0'; 
                char c= (char)(x+'0') ;
               sb.setCharAt(i, c); 
             }
