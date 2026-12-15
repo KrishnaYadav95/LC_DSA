@@ -10,35 +10,31 @@
  */
 class Solution {
     public ListNode reverseKGroup(ListNode head, int k) {
-        // step 1 count the length of ll;
-        ListNode temp = head;
         int count=0;
-        while(temp!=null){
-            count++;
-            temp=temp.next;
-        }
-        ListNode newHead=null;
+        ListNode temp1=head;
+        ListNode temp2=head;
+        ListNode newhead=head;
         ListNode prevTail= null;
-        while(count>=k){
-            temp=head;
-            ListNode temp2=head;
-            ListNode temp3= head;
-            for(int i=0;i<k-1;i++){
-                temp2=temp2.next;
-            }
-            temp3=temp2.next;
-            ListNode newnode= reverse(temp , temp2);
-            if(prevTail==null) newHead=newnode;
-            else {
-                prevTail.next=newnode;
-            }
-            // temp is now tail of reversed group
-            temp.next=temp3;
-            prevTail=temp;
-            head=temp3;
-            count-=k;
+        while(temp2!=null ){
+            count++;
+           
+            if(count==k){                                                                                          ListNode temp3=temp2.next;
+                ListNode temp4= reverse(temp1 , temp2);
+                if(prevTail == null) newhead = temp4;
+               else   prevTail.next=temp4;
+                 temp1.next=temp3;
+               
+                prevTail=temp1;
+                temp1=temp3;
+                temp2=temp3; 
+              
+              
+               
+                count=0;
+            }else
+            temp2=temp2.next;
         }
-        return newHead;
+        return newhead;
     }
     ListNode reverse(ListNode head , ListNode tail){
         ListNode stop= tail.next;
