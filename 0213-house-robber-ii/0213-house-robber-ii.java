@@ -1,21 +1,23 @@
 class Solution {
     public int rob(int[] nums) {
         if(nums.length==1) return nums[0];
-        int[] dp1= new int[nums.length+1];
-        int[] dp2= new int[nums.length+1];
-        Arrays.fill(dp1, -1);
+        // we can start at index 0 and stop at index nums.length-2 
+        // or we can start from index 1 to nums.length-1;
+        int[] dp1 = new int[nums.length+1];
+        Arrays.fill(dp1 , -1);
+            int[] dp2 = new int[nums.length+1];
         Arrays.fill(dp2 , -1);
-        return Math.max(helper(nums ,0 , dp1 , nums.length-2) , helper(nums, 1, dp2 , nums.length-1));
+        int n= nums.length;
+      return Math.max( f(nums , 0 , n-1 , dp1) , f(nums , 1 , n , dp2) );
     }
-    int helper(int[] nums , int i  , int[] dp , int end){
-       //  if(nums.length==1) return nums[0];
-        if(i==end) return nums[end];
-        if(i>end) return 0;
-        if(dp[i]!=-1) return dp[i];
-        int pick= nums[i]+ helper(nums , i+2, dp , end);
-        int skip= 0+ helper(nums , i+1 , dp , end);
-        dp[i]= Math.max(pick , skip);
-        return dp[i];
+    int f(int[] nums , int idx , int n , int[] dp){
+        if(idx>n-1){
+            return 0;
+        }
+        if(dp[idx]!=-1) return dp[idx];
+    int take=  nums[idx]+  f(nums , idx+2 , n , dp);
+    int skip=  f(nums , idx+1 , n, dp);
+    return dp[idx]= Math.max(take , skip);
     }
 }
 
