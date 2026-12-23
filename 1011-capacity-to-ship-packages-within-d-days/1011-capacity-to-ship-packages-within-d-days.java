@@ -9,7 +9,7 @@ class Solution {
         while(low<=high){
             int mid=low+(high-low)/2;
             if(canship(nums , days , mid)){
-                ans=Math.min(ans , mid);
+                ans=mid;
                 high=mid-1;
             }else{
                 low=mid+1;
@@ -24,11 +24,9 @@ class Solution {
              sum+=nums[i];
             if(sum>mid){
                 countdays++;
-                 if(countdays>days) return false;
+                if(countdays>days) return false;
                 sum=nums[i];
             }
-            
-           
         }
         return true;
     }
