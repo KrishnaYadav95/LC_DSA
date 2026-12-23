@@ -1,31 +1,35 @@
 class Solution {
-    public int minEatingSpeed(int[] piles, int h) {
-        // so high will be the sum of all bananas 
-        int high = 0;
-        for (int i : piles)
-            high = Math.max(i, high);
-
-        int low = 1;
-        while (low < high) {
-            int mid = low + (high - low) / 2;
-            if (canEat(mid, piles, h)) {
-                high = mid;
-            } else {
-                low = mid + 1;
+    public int minEatingSpeed(int[] nums, int h) {
+        // it is binary search on answer problem 
+        // finding max
+        // max should be maximum value of nums because at that speed koko can eat 
+        int high=0;
+        for(int i:nums) high=Math.max(high , i);
+        int low=1;
+        int  min=high;
+        while(low<=high){
+            int mid= low+(high-low)/2;
+            if(canEat(nums , mid , h)){
+                min=mid;
+                high=mid-1;
+            }else{
+                low=mid+1;
             }
         }
-        return low;
+        return min;
     }
-
-    boolean canEat(int mid , int[] piles , int h){
-            int time=0;
-            for(int i=0;i<piles.length;i++){
-              time +=(int) Math.ceil((double) piles[i] / mid);
+    boolean canEat(int[] nums , int mid ,int h){
+        int count=0;
+        for(int i=0;i<nums.length;i++){
+          
+               count+=(int)Math.ceil((double)nums[i]/mid);
+                
+                if(count>h) return false;
             }
-            return time<=h;
-        }
+        
+        return count<=h;
+    }
 }
-
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
