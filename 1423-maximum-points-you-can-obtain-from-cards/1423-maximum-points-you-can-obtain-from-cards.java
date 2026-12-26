@@ -1,28 +1,19 @@
 class Solution {
     public int maxScore(int[] nums, int k) {
-        int n= nums.length;
-        int tsum=0;
-        int sum=0;
-        
-            for(int i: nums) tsum+=i;
-          if(k==n)  return tsum;
-
-        int i=0;
-        int j=0;
-        int size=n-k;
-        int max=0;
-        while(j<nums.length ){
-            sum+=nums[j];
-            if(j-i+1>size){
-                sum-=nums[i];
-                i++;
-            }
-            if(j-i+1==size){
-                max=Math.max(max , tsum-sum);
-            }
-            j++;
+        int leftsum=0;
+        for(int i=0;i<k;i++){
+            leftsum+=nums[i];
         }
-        return max;
+        int maxsum=leftsum;
+        int rightsum=0;
+        int rightindex=nums.length-1;
+        for(int i=k-1;i>=0;i--){
+            leftsum= leftsum-nums[i];
+            rightsum+= nums[rightindex];
+            maxsum=Math.max(maxsum , leftsum+rightsum);
+            rightindex--;
+        }
+        return maxsum;
     }
 }
 
